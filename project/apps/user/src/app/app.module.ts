@@ -3,13 +3,13 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 import { AuthenticationModule } from './authentication/authentication.module';
 import { BlogUserModule } from './blog-user/blog-user.module';
-import { ConfigUserModule, getMongooseOptions } from '@project/shared/config/user';
+import { ConfigMongoModule, getMongooseOptions } from '@project/shared/config/mongo';
 
 @Module({
   imports: [
     AuthenticationModule,
     BlogUserModule,
-    ConfigUserModule,
+    ConfigMongoModule,
     MongooseModule.forRootAsync(getMongooseOptions()),
   ],
   controllers: [],

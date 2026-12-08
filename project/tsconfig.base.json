@@ -18,7 +18,7 @@
       "@project/shared/app/types": ["shared/app/types/src/index.ts"],
       "@project/shared/core": ["shared/core/src/index.ts"],
       "@project/shared/helpers": ["shared/helpers/src/index.ts"],
-      "@project/shared/config/user": ["shared/config/user/src/index.ts"]
+      "@project/shared/config/mongo": ["shared/config/mongo/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
