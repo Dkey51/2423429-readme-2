@@ -1,0 +1,33 @@
+# Сервис «Посты» (blog)
+# Базовый URL: http://localhost:3001/api
+
+### Получить список постов
+GET http://localhost:3001/api/posts HTTP/1.1
+
+### Получить пост по id (записи из начального заполнения базы)
+GET http://localhost:3001/api/posts/a1e9f4b2-6f7a-4c4d-9b0e-2d3a5c6f8e01 HTTP/1.1
+
+### Создать новый пост
+POST http://localhost:3001/api/posts HTTP/1.1
+Content-Type: application/json
+
+{
+  "type": "text",
+  "authorId": "658170cbb954e9f5b905ccf4",
+  "title": "Мой первый пост в блоге",
+  "announceText": "Краткий анонс поста",
+  "text": "Полный текст поста для проверки CRUD.",
+  "tags": ["first", "test"]
+}
+
+### Обновить пост (подставьте id созданного поста)
+PATCH http://localhost:3001/api/posts/{id} HTTP/1.1
+Content-Type: application/json
+
+{
+  "title": "Обновлённый заголовок поста",
+  "text": "Обновлённый текст поста."
+}
+
+### Удалить пост (подставьте id созданного поста)
+DELETE http://localhost:3001/api/posts/{id} HTTP/1.1
