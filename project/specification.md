@@ -109,6 +109,20 @@ npx nx run blog:db-reset      # сброс базы данных
 
 Prisma Client генерируется в `node_modules` монорепозитория (путь задан в `generator client.output` файла `schema.prisma`).
 
+## Начальное заполнение баз данных
+
+У каждого сервиса есть команда `db-fill` для наполнения базы тестовыми данными:
+
+```bash
+npx nx run blog:db-fill     # PostgreSQL через Prisma (3 поста)
+npx nx run user:db-fill     # MongoDB (2 пользователя)
+npx nx run comment:db-fill  # MongoDB (3 комментария)
+npx nx run like:db-fill     # MongoDB (3 лайка)
+npx nx run file:db-fill     # MongoDB (2 файла)
+```
+
+Сценарии заполнения идемпотентны (`upsert`): повторный запуск не создаёт дубликатов.
+
 ## Запуск сервисов
 
 Все команды выполняются из папки `project` (корень Nx-воркспейса):
