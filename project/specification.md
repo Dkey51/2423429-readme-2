@@ -1,16 +1,16 @@
 # Readme. Спецификация проекта
 
-«Readme» — headless-движок для блога, построенный на микросервисной архитектуре: Nest.js + Nx-монорепозиторий, база данных MongoDB.
+«Readme» — headless-движок для блога, построенный на микросервисной архитектуре: Nest.js + Nx-монорепозиторий.
 
 ## Сервисы
 
-| Сервис | Приложение | Порт | Swagger | База данных (MongoDB) |
+| Сервис | Приложение | Порт | Swagger | База данных |
 |---|---|---|---|---|
-| Пользователи | `apps/user` | 3000 | http://localhost:3000/spec | `readme` |
-| Посты | `apps/blog` | 3001 | http://localhost:3001/spec | `blog` |
-| Комментарии | `apps/comment` | 3002 | http://localhost:3002/spec | `comment` |
-| Лайки | `apps/like` | 3003 | http://localhost:3003/spec | `like` |
-| Файлы | `apps/file` | 3004 | http://localhost:3004/spec | `file` |
+| Пользователи | `apps/user` | 3000 | http://localhost:3000/spec | MongoDB `readme` |
+| Посты | `apps/blog` | 3001 | http://localhost:3001/spec | PostgreSQL `readme_blog` (Prisma) |
+| Комментарии | `apps/comment` | 3002 | http://localhost:3002/spec | MongoDB `comment` |
+| Лайки | `apps/like` | 3003 | http://localhost:3003/spec | MongoDB `like` |
+| Файлы | `apps/file` | 3004 | http://localhost:3004/spec | MongoDB `file` |
 
 ## Требования
 
@@ -37,7 +37,21 @@ MONGO_AUTH_BASE=admin
 PORT=3000
 ```
 
+Содержимое `.env` (пример для сервиса `blog`):
+
+```ini
+POSTGRES_USER=admin
+POSTGRES_PASSWORD=test
+POSTGRES_DB=readme_blog
+PGADMIN_DEFAULT_EMAIL=admin@readme.local
+PGADMIN_DEFAULT_PASSWORD=test
+DATABASE_URL=postgres://admin:test@localhost:5432/readme_blog
+PORT=3001
+```
+
 - `MONGO_*` — параметры подключения к MongoDB (у каждого сервиса своё `MONGO_DB`, остальное одинаковое).
+- `POSTGRES_*`, `PGADMIN_*` — параметры PostgreSQL и pgAdmin из `apps/blog/docker-compose.dev.yml`.
+- `DATABASE_URL` — строка подключения Prisma к PostgreSQL.
 - `PORT` — порт, на котором запускается сервис (чтобы все сервисы могли работать одновременно).
 - Файлы `.env` в git **не** попадают (добавлены в `.gitignore`).
 
@@ -52,12 +66,62 @@ docker compose -f docker-compose.dev.yml up -d
 
 - MongoDB: `localhost:27020`
 - mongo-express (веб-интерфейс): http://localhost:8082 — логин `admin`, пароль `test`
+- У контейнера MongoDB настроен `healthcheck` (проверка `mongosh --eval "db.adminCommand('ping').ok"`).
 
 Остановить контейнеры:
 
 ```bash
 docker compose -f docker-compose.dev.yml down
 ```
+
+## Запуск PostgreSQL и pgAdmin
+
+Контейнеры PostgreSQL 14 и pgAdmin описаны в `apps/blog/docker-compose.dev.yml`:
+
+```bash
+cd apps/blog
+docker compose -f docker-compose.dev.yml up -d
+```
+
+- PostgreSQL: `localhost:5432`, база `readme_blog`, пользователь `admin` / пароль `test`
+- pgAdmin (веб-интерфейс): http://localhost:8083 — логин `admin@readme.dev`, пароль `test`
+- У контейнера PostgreSQL настроен `healthcheck` (`pg_isready`).
+
+Остановить контейнеры:
+
+```bash
+docker compose -f docker-compose.dev.yml down
+```
+
+## Работа с базой данных сервиса blog (Prisma)
+
+Схема Prisma и сценарий начального заполнения находятся в `shared/blog/models/prisma`. Для команд Prisma создайте файл `shared/blog/models/prisma/.env` (пример — `.env-example` рядом).
+
+Все команды выполняются из папки `project` (корень Nx-воркспейса):
+
+```bash
+npx nx run blog:db-validate   # проверка схемы Prisma
+npx nx run blog:db-migrate    # создание и применение миграций
+npx nx run blog:db-generate   # генерация Prisma Client
+npx nx run blog:db-fill       # начальное заполнение базы (seed)
+npx nx run blog:db-reset      # сброс базы данных
+```
+
+Prisma Client генерируется в `node_modules` монорепозитория (путь задан в `generator client.output` файла `schema.prisma`).
+
+## Начальное заполнение баз данных
+
+У каждого сервиса есть команда `db-fill` для наполнения базы тестовыми данными:
+
+```bash
+npx nx run blog:db-fill     # PostgreSQL через Prisma (3 поста)
+npx nx run user:db-fill     # MongoDB (2 пользователя)
+npx nx run comment:db-fill  # MongoDB (3 комментария)
+npx nx run like:db-fill     # MongoDB (3 лайка)
+npx nx run file:db-fill     # MongoDB (2 файла)
+```
+
+Сценарии заполнения идемпотентны (`upsert`): повторный запуск не создаёт дубликатов.
 
 ## Запуск сервисов
 
@@ -73,6 +137,8 @@ npx nx serve file     # http://localhost:3004/api
 
 REST-маршруты доступны под префиксом `/api`, Swagger-документация — по адресу `/spec`.
 
+Запросы для проверки CRUD сервиса `blog` находятся в `apps/blog/src/app/blog-post/blog-post.http`.
+
 ## Полезные команды
 
 ```bash
@@ -87,6 +153,7 @@ npx nx run-many --target=lint   # линт всех проектов
 - `apps/` — микросервисы: `user`, `blog`, `comment`, `like`, `file`, `notify`.
 - `shared/` — общие библиотеки:
   - `shared/app/types` — интерфейсы сущностей и перечисления;
-  - `shared/core` — базовые репозитории (`BaseMemoryRepository`, `BaseMongoRepository`);
+  - `shared/blog/models` — Prisma-схема, миграции, `PrismaClientModule` и `PrismaClientService`;
+  - `shared/core` — базовые репозитории (`BaseMemoryRepository`, `BaseMongoRepository`, `BasePostgresRepository`);
   - `shared/helpers` — хелперы (`fillDto`, `getMongoConnectionString`);
-  - `shared/config/mongo` — конфигурация подключения к MongoDB (`ConfigMongoModule`, `getMongooseOptions`).
+  - `shared/config/mongo` — конфигурация подключения к MongoDB (`getMongooseOptions`).

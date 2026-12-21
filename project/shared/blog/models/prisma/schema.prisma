@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Post {
+  id               String    @id @default(uuid())
+  type             String
+  authorId         String    @map("author_id")
+  status           String    @default("published")
+  tags             String[]  @default([])
+  title            String?
+  videoUrl         String?   @map("video_url")
+  announceText     String?   @map("announce_text")
+  text             String?
+  quoteText        String?   @map("quote_text")
+  quoteAuthor      String?   @map("quote_author")
+  photo            String?
+  linkUrl          String?   @map("link_url")
+  description      String?
+  createdAt        DateTime  @default(now()) @map("created_at")
+  publishedAt      DateTime? @map("published_at")
+  isRepost         Boolean   @default(false) @map("is_repost")
+  originalPostId   String?   @map("original_post_id")
+  originalAuthorId String?   @map("original_author_id")
+
+  @@index([title])
+  @@map("posts")
+}

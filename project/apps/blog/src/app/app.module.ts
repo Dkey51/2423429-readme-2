@@ -1,8 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { MongooseModule } from '@nestjs/mongoose';
 
-import { dbConfig, getMongooseOptions } from '@project/shared/config/mongo';
+import { PrismaClientModule } from '@project/shared/blog/models';
 import { BlogPostModule } from './blog-post/blog-post.module';
 
 @Module({
@@ -10,10 +9,9 @@ import { BlogPostModule } from './blog-post/blog-post.module';
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      load: [dbConfig],
       envFilePath: 'apps/blog/.env',
     }),
-    MongooseModule.forRootAsync(getMongooseOptions()),
+    PrismaClientModule,
     BlogPostModule,
   ],
   controllers: [],
