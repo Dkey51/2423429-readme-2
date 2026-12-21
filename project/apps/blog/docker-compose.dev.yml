@@ -1,4 +1,3 @@
-version: '3.9'
 services:
   readme.blog.postgres:
     image: postgres:14-alpine
@@ -30,7 +29,7 @@ services:
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
       PGADMIN_CONFIG_SERVER_MODE: "False"
     ports:
-      - 8082:80
+      - 8083:80
     depends_on:
       - readme.blog.postgres
     networks:

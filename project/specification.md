@@ -65,7 +65,7 @@ docker compose -f docker-compose.dev.yml up -d
 ```
 
 - MongoDB: `localhost:27020`
-- mongo-express (веб-интерфейс): http://localhost:8081 — логин `admin`, пароль `test`
+- mongo-express (веб-интерфейс): http://localhost:8082 — логин `admin`, пароль `test`
 - У контейнера MongoDB настроен `healthcheck` (проверка `mongosh --eval "db.adminCommand('ping').ok"`).
 
 Остановить контейнеры:
@@ -84,7 +84,7 @@ docker compose -f docker-compose.dev.yml up -d
 ```
 
 - PostgreSQL: `localhost:5432`, база `readme_blog`, пользователь `admin` / пароль `test`
-- pgAdmin (веб-интерфейс): http://localhost:8082 — логин `admin@readme.local`, пароль `test`
+- pgAdmin (веб-интерфейс): http://localhost:8083 — логин `admin@readme.local`, пароль `test`
 - У контейнера PostgreSQL настроен `healthcheck` (`pg_isready`).
 
 Остановить контейнеры:

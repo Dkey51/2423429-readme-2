@@ -78,7 +78,7 @@ export class BlogPostRepository extends BasePostgresRepository<BlogPostEntity, P
       },
     });
 
-    return this.createEntityFromDocument(updatedPost as unknown as Post);
+    return this.createEntityFromDocument(updatedPost as unknown as Post) as BlogPostEntity;
   }
 
   public async deleteById(id: string): Promise<void> {
