@@ -20,19 +20,19 @@ export abstract class BasePostgresRepository<
     return this.createEntity(document);
   }
 
-  public async findById(id: EntityType['id']): Promise<EntityType | null> {
+  public async findById(_id: EntityType['id']): Promise<EntityType | null> {
     throw new Error('Not implemented');
   }
 
-  public async save(entity: EntityType): Promise<EntityType> {
+  public async save(_entity: EntityType): Promise<EntityType> {
     throw new Error('Not implemented');
   }
 
-  public async update(id: EntityType['id'], entity: EntityType): Promise<EntityType> {
+  public async update(_id: EntityType['id'], _entity: EntityType): Promise<EntityType> {
     throw new Error('Not implemented');
   }
 
-  public async deleteById(id: EntityType['id']): Promise<void> {
+  public async deleteById(_id: EntityType['id']): Promise<void> {
     throw new Error('Not implemented');
   }
 }
