@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { CommentRepository } from './comment.repository';
 import { CreateCommentDto } from './dto/create-comment.dto';
 import { CommentEntity } from './comment.entity';
+import { CommentQuery } from './comment.query';
 
 @Injectable()
 export class CommentService {
@@ -17,8 +18,8 @@ export class CommentService {
     return this.commentRepository.save(comment);
   }
 
-  public async findAll(): Promise<CommentEntity[]> {
-    return this.commentRepository.findAll();
+  public async findAll(query?: CommentQuery): Promise<CommentEntity[]> {
+    return this.commentRepository.findAll(query);
   }
 
   public async findById(id: string): Promise<CommentEntity> {

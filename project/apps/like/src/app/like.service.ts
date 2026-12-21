@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { LikeRepository } from './like.repository';
 import { CreateLikeDto } from './dto/create-like.dto';
 import { LikeEntity } from './like.entity';
+import { LikeQuery } from './like.query';
 
 @Injectable()
 export class LikeService {
@@ -17,8 +18,8 @@ export class LikeService {
     return this.likeRepository.save(like);
   }
 
-  public async findAll(): Promise<LikeEntity[]> {
-    return this.likeRepository.findAll();
+  public async findAll(query?: LikeQuery): Promise<LikeEntity[]> {
+    return this.likeRepository.findAll(query);
   }
 
   public async findById(id: string): Promise<LikeEntity> {

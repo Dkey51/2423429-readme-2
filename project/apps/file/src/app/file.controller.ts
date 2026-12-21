@@ -1,6 +1,7 @@
 import { Body, Controller, Get, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
 import { fillDto } from '@project/shared/helpers';
+import { MongoIdValidationPipe } from '@project/shared/core';
 import { FileService } from './file.service';
 import { CreateFileDto } from './dto/create-file.dto';
 import { FileRdo } from './rdo/file.rdo';
@@ -28,7 +29,7 @@ export class FileController {
 
   @ApiResponse({ type: FileRdo, status: HttpStatus.OK, description: 'File found.' })
   @Get(':id')
-  public async show(@Param('id') id: string) {
+  public async show(@Param('id', MongoIdValidationPipe) id: string) {
     const file = await this.fileService.findById(id);
     return fillDto(FileRdo, file.toPOJO());
   }
