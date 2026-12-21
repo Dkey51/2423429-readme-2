@@ -13,4 +13,8 @@ export class LoggedUserRdo {
   @ApiProperty({ description: 'Access token', example: 'eyJhbGciOiJIUzI1NiJ9' })
   @Expose()
   public accessToken: string;
+
+  @ApiProperty({ description: 'Refresh token', example: 'eyJhbGciOiJIUzI1NiJ9.refresh' })
+  @Expose()
+  public refreshToken: string;
 }
