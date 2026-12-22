@@ -5,11 +5,13 @@ import { CreatePostDto } from './dto/create-post.dto';
 import { UpdatePostDto } from './dto/update-post.dto';
 import { BlogPostEntity } from './blog-post.entity';
 import { BlogPostQuery } from './query/blog-post.query';
+import { NotifyService } from '../notify/notify.service';
 
 @Injectable()
 export class BlogPostService {
   constructor(
-    private readonly blogPostRepository: BlogPostRepository
+    private readonly blogPostRepository: BlogPostRepository,
+    private readonly notifyService: NotifyService,
   ) {}
 
   public async create(dto: CreatePostDto): Promise<BlogPostEntity> {
@@ -19,7 +21,16 @@ export class BlogPostService {
       createdAt: new Date(),
       publishedAt: new Date(),
     });
-    return this.blogPostRepository.save(post);
+    const savedPost = await this.blogPostRepository.save(post);
+
+    await this.notifyService.publishNewPost({
+      postId: savedPost.id,
+      title: savedPost.title ?? savedPost.announceText ?? savedPost.type,
+      announceText: savedPost.announceText,
+      type: savedPost.type,
+    });
+
+    return savedPost;
   }
 
   public async findAll(query?: BlogPostQuery): Promise<PaginationResult<BlogPostEntity>> {

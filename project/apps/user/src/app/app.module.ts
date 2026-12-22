@@ -5,13 +5,14 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AuthenticationModule } from './authentication/authentication.module';
 import { BlogUserModule } from './blog-user/blog-user.module';
 import { dbConfig, getMongooseOptions } from '@project/shared/config/mongo';
+import { rabbitConfig } from '@project/shared/config/account';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      load: [dbConfig],
+      load: [dbConfig, rabbitConfig],
       envFilePath: 'apps/user/.env',
     }),
     MongooseModule.forRootAsync(getMongooseOptions()),
