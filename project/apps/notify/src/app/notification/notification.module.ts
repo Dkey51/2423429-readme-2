@@ -7,6 +7,7 @@ import { NotificationRepository } from './notification.repository';
 import { NotificationController } from './notification.controller';
 import { NotifyController } from './notify.controller';
 import { EmailSubscriberModule } from '../email-subscriber/email-subscriber.module';
+import { MailModule } from '../mail/mail.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { EmailSubscriberModule } from '../email-subscriber/email-subscriber.modu
       { name: NotificationModel.name, schema: NotificationSchema },
     ]),
     EmailSubscriberModule,
+    MailModule,
   ],
   controllers: [NotificationController, NotifyController],
   providers: [NotificationService, NotificationRepository],
