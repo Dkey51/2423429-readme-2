@@ -42,3 +42,19 @@ export function getMongoConnectionString({
 }: MongoConnectionParams): string {
   return `mongodb://${username}:${password}@${host}:${port}/${databaseName}?authSource=${authDatabase}`;
 }
+
+export interface RabbitMQConnectionParams {
+  user: string;
+  password: string;
+  host: string;
+  port: string;
+}
+
+export function getRabbitMQConnectionString({
+  user,
+  password,
+  host,
+  port,
+}: RabbitMQConnectionParams): string {
+  return `amqp://${user}:${password}@${host}:${port}`;
+}
