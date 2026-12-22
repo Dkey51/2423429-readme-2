@@ -1,9 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PostStatus } from '@project/shared/app/types';
+import { PaginationResult, PostStatus } from '@project/shared/app/types';
 import { BlogPostRepository } from './blog-post.repository';
 import { CreatePostDto } from './dto/create-post.dto';
 import { UpdatePostDto } from './dto/update-post.dto';
 import { BlogPostEntity } from './blog-post.entity';
+import { BlogPostQuery } from './query/blog-post.query';
 
 @Injectable()
 export class BlogPostService {
@@ -21,8 +22,8 @@ export class BlogPostService {
     return this.blogPostRepository.save(post);
   }
 
-  public async findAll(): Promise<BlogPostEntity[]> {
-    return this.blogPostRepository.findAll();
+  public async findAll(query?: BlogPostQuery): Promise<PaginationResult<BlogPostEntity>> {
+    return this.blogPostRepository.find(query);
   }
 
   public async findById(id: string): Promise<BlogPostEntity> {

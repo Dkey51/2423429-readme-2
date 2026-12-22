@@ -5,6 +5,7 @@ import { Model } from 'mongoose';
 import { BaseMongoRepository } from '@project/shared/core';
 import { LikeEntity } from './like.entity';
 import { LikeModel } from './like.model';
+import { LikeQuery } from './like.query';
 
 @Injectable()
 export class LikeRepository extends BaseMongoRepository<LikeEntity, LikeModel> {
@@ -14,8 +15,9 @@ export class LikeRepository extends BaseMongoRepository<LikeEntity, LikeModel> {
     super(likeModel, LikeEntity.fromObject);
   }
 
-  public async findAll(): Promise<LikeEntity[]> {
-    const documents = await this.model.find().exec();
+  public async findAll(query?: LikeQuery): Promise<LikeEntity[]> {
+    const filter = query?.postId ? { postId: query.postId } : {};
+    const documents = await this.model.find(filter).exec();
     return documents.map(
       (document) => this.createEntityFromDocument(document as LikeModel) as LikeEntity
     );

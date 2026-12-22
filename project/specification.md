@@ -34,6 +34,10 @@ MONGO_PORT=27020
 MONGO_USER=admin
 MONGO_PASSWORD=test
 MONGO_AUTH_BASE=admin
+JWT_ACCESS_TOKEN_SECRET=readme-access-secret
+JWT_ACCESS_TOKEN_EXPIRES_IN=15m
+JWT_REFRESH_TOKEN_SECRET=readme-refresh-secret
+JWT_REFRESH_TOKEN_EXPIRES_IN=7d
 PORT=3000
 ```
 
@@ -50,10 +54,41 @@ PORT=3001
 ```
 
 - `MONGO_*` — параметры подключения к MongoDB (у каждого сервиса своё `MONGO_DB`, остальное одинаковое).
+- `JWT_*` — секреты и время жизни access/refresh токенов сервиса `user`.
 - `POSTGRES_*`, `PGADMIN_*` — параметры PostgreSQL и pgAdmin из `apps/blog/docker-compose.dev.yml`.
 - `DATABASE_URL` — строка подключения Prisma к PostgreSQL.
 - `PORT` — порт, на котором запускается сервис (чтобы все сервисы могли работать одновременно).
 - Файлы `.env` в git **не** попадают (добавлены в `.gitignore`).
+
+## Валидация, фильтрация и пагинация
+
+- Во всех сервисах включён глобальный `ValidationPipe` с трансформацией типов
+  (`transform: true`).
+- Идентификаторы в параметрах маршрутов валидируются пайпами: `ParseUUIDPipe`
+  для PostgreSQL-ресурсов сервиса `blog`, `MongoIdValidationPipe` для
+  MongoDB-ресурсов (`user`, `comment`, `like`, `file`).
+- Список публикаций `GET /api/posts` поддерживает фильтры и пагинацию
+  (query string):
+  - `limit` — количество публикаций на странице (по умолчанию 25);
+  - `page` — номер страницы (по умолчанию 1);
+  - `sortBy` — поле сортировки: `createdAt` или `publishedAt` (по умолчанию);
+  - `sortDirection` — направление сортировки: `asc` или `desc` (по умолчанию);
+  - `type` — тип публикации (`video`, `text`, `quote`, `photo`, `link`);
+  - `status` — статус (`published` по умолчанию, `draft` — черновики);
+  - `tag` — фильтр по тегу;
+  - `userId` — публикации определённого пользователя;
+  - `title` — поиск публикаций по названию.
+  Ответ содержит пагинацию: `entities`, `totalPages`, `totalItems`,
+  `currentPage`, `itemsPerPage`.
+- Комментарии и лайки поддерживают фильтр `?postId=` для выборки по публикации.
+
+## Авторизация (сервис user)
+
+- `POST /api/auth/register` — регистрация пользователя;
+- `POST /api/auth/login` — проверка логина и пароля, выдача пары токенов
+  (`accessToken`, `refreshToken`);
+- `GET /api/auth/:id` — детальная информация о пользователе, доступна только
+  с заголовком `Authorization: Bearer <accessToken>` (guard `JwtAuthGuard`).
 
 ## Запуск MongoDB
 
