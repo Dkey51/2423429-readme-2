@@ -12,6 +12,7 @@
 | Лайки | `apps/like` | 3003 | http://localhost:3003/spec | MongoDB `like` |
 | Файлы | `apps/file` | 3004 | http://localhost:3004/spec | MongoDB `file` |
 | Уведомления | `apps/notify` | 3005 | http://localhost:3005/spec | MongoDB `readme-notify` |
+| API Gateway | `apps/api` | 3006 | http://localhost:3006/spec | — (агрегация) |
 
 ## Требования
 
@@ -187,6 +188,28 @@ docker compose -f docker-compose.dev.yml up -d
 ```bash
 curl -X POST http://localhost:3005/api/notify/send
 ```
+
+## API Gateway
+
+Сервис `apps/api` — единая точка входа для фронтенда: слой представления
+данных (агрегация, трансформация, аутентификация/авторизация, без
+бизнес-логики). Адреса внутренних сервисов задаются в `apps/api/.env`.
+
+Основные маршруты (все под префиксом `/api`):
+
+- `GET /posts` — список публикаций с фильтрами и пагинацией (параметры
+  передаются в сервис `blog`); каждая публикация дополняется информацией
+  об авторе (`user`), количеством лайков (`like`) и комментариев (`comment`);
+- `GET /posts/:id` — детальная информация о публикации вместе с комментариями;
+- `POST /posts`, `PATCH /posts/:id`, `DELETE /posts/:id` — доступны только
+  авторизованным пользователям (JWT), идентификатор автора подставляется
+  из токена;
+- `GET /posts/:postId/comments` — комментарии публикации;
+- `POST /posts/:postId/comments` — добавление комментария (JWT);
+- `POST /posts/:postId/likes` — лайк публикации (JWT);
+- `POST /auth/register`, `POST /auth/login` — прокси в сервис `user`;
+- `GET /auth/:id` — информация о пользователе (JWT);
+- `GET /users/:id` — публичный профиль пользователя.
 
 ## Запуск сервисов
 
