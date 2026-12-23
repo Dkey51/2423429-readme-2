@@ -29,18 +29,20 @@ export class NotificationService {
     ]);
 
     const emails = subscribers.map((subscriber) => subscriber.email);
-    let sentCount = 0;
 
-    for (const notification of notifications) {
-      if (emails.length > 0) {
-        await this.mailService.sendNewPostNotification(emails, notification);
-      }
-
-      notification.sent = true;
-      await this.notificationRepository.update(notification.id, notification);
-      sentCount++;
+    if (notifications.length === 0) {
+      return 0;
     }
 
-    return sentCount;
+    // Все накопленные обновления отправляются одним письмом-дайджестом,
+    // чтобы не походить на спам-рассылку.
+    await this.mailService.sendNewPostsDigest(emails, notifications);
+
+    for (const notification of notifications) {
+      notification.sent = true;
+      await this.notificationRepository.update(notification.id, notification);
+    }
+
+    return notifications.length;
   }
 }

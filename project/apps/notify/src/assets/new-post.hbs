@@ -1,3 +1,5 @@
-<h1>Новая публикация в блоге «Readme»</h1>
-<p><b>{{title}}</b></p>
-{{#if announceText}}<p>{{announceText}}</p>{{/if}}
+<h1>Новые публикации в блоге «Readme»</h1>
+{{#each posts}}
+<h2>{{this.title}}</h2>
+{{#if this.announceText}}<p>{{this.announceText}}</p>{{/if}}
+{{/each}}
