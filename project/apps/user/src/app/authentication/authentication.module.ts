@@ -9,6 +9,7 @@ import { BlogUserModule } from '../blog-user/blog-user.module';
 import { AuthenticationController } from './authentication.controller';
 import { JwtAccessStrategy } from './strategies/jwt-access.strategy';
 import { NotifyModule } from '../notify/notify.module';
+import { UsersController } from '../users/users.controller';
 
 @Module({
   imports: [
@@ -20,7 +21,7 @@ import { NotifyModule } from '../notify/notify.module';
     JwtModule.registerAsync(getJwtAsyncOptions()),
     NotifyModule,
   ],
-  controllers: [AuthenticationController],
+  controllers: [AuthenticationController, UsersController],
   providers: [AuthenticationService, JwtAccessStrategy],
 })
 export class AuthenticationModule {}
