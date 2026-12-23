@@ -11,6 +11,7 @@
 | Комментарии | `apps/comment` | 3002 | http://localhost:3002/spec | MongoDB `comment` |
 | Лайки | `apps/like` | 3003 | http://localhost:3003/spec | MongoDB `like` |
 | Файлы | `apps/file` | 3004 | http://localhost:3004/spec | MongoDB `file` |
+| Уведомления | `apps/notify` | 3005 | http://localhost:3005/spec | MongoDB `readme-notify` |
 
 ## Требования
 
@@ -158,6 +159,35 @@ npx nx run file:db-fill     # MongoDB (2 файла)
 
 Сценарии заполнения идемпотентны (`upsert`): повторный запуск не создаёт дубликатов.
 
+## Сервис уведомлений (notify)
+
+Контейнеры RabbitMQ и Fake SMTP описаны в `apps/notify/docker-compose.dev.yml`
+(MongoDB используется общая, из `apps/user`):
+
+```bash
+cd apps/notify
+docker compose -f docker-compose.dev.yml up -d
+```
+
+- RabbitMQ: `localhost:5672` (AMQP), веб-интерфейс http://localhost:1088
+  (логин `admin`, пароль `test`);
+- Fake SMTP: `localhost:8025`, веб-интерфейс http://localhost:1083.
+
+Взаимодействие с сервисом — асинхронное, через брокер RabbitMQ
+(обменник `readme.notify`):
+
+- сервис `user` после регистрации публикует событие `notify.addSubscriber` —
+  подписчик сохраняется в базе, ему отправляется приветственное письмо;
+- сервис `blog` после создания публикации публикует событие `notify.newPost` —
+  уведомление попадает в очередь запланированных писем.
+
+Синхронный обработчик запускает процесс отправки накопленных уведомлений
+(в продакшене его вызывает планировщик, например cron):
+
+```bash
+curl -X POST http://localhost:3005/api/notify/send
+```
+
 ## Запуск сервисов
 
 Все команды выполняются из папки `project` (корень Nx-воркспейса):
@@ -168,6 +198,7 @@ npx nx serve blog     # http://localhost:3001/api
 npx nx serve comment  # http://localhost:3002/api
 npx nx serve like     # http://localhost:3003/api
 npx nx serve file     # http://localhost:3004/api
+npx nx serve notify   # http://localhost:3005/api
 ```
 
 REST-маршруты доступны под префиксом `/api`, Swagger-документация — по адресу `/spec`.

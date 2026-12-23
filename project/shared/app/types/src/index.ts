@@ -10,3 +10,6 @@ export * from './lib/sort-direction.interface';
 export * from './lib/pagination.interface';
 export * from './lib/token-payload.interface';
 export * from './lib/token.interface';
+export * from './lib/subscriber.interface';
+export * from './lib/notification.interface';
+export * from './lib/rabbit-routing.enum';
