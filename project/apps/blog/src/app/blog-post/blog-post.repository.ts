@@ -105,13 +105,6 @@ export class BlogPostRepository extends BasePostgresRepository<BlogPostEntity, P
     });
   }
 
-  public async findAll(): Promise<BlogPostEntity[]> {
-    const documents = await this.client.post.findMany();
-    return documents.map(
-      (document) => this.createEntityFromDocument(document as unknown as Post) as BlogPostEntity,
-    );
-  }
-
   public async find(query?: BlogPostQuery): Promise<PaginationResult<BlogPostEntity>> {
     const limit = query?.limit ?? DEFAULT_POST_COUNT_LIMIT;
     const page = query?.page ?? DEFAULT_PAGE_COUNT;
