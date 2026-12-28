@@ -7,45 +7,43 @@
 <text x="860" y="290" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#1e293b">API Gateway :3006</text>
 <line x1="930" y1="130" x2="860" y2="240" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <text x="960" y="180" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#1e293b">HTTP</text>
-<line x1="860" y1="340" x2="860" y2="420" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
-<line x1="170" y1="420" x2="1870" y2="420" stroke="#94a3b8" stroke-width="2" />
-<text x="900" y="410" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1e293b">REST</text>
 <rect x="60" y="480" width="220" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#shadow)" />
 <text x="170" y="530" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#1e293b">User Service :3000</text>
-<line x1="170" y1="420" x2="170" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+<line x1="620" y1="340" x2="170" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="80" y="880" width="180" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)" />
 <text x="170" y="910" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1e293b">MongoDB</text>
 <line x1="170" y1="580" x2="170" y2="880" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="400" y="480" width="220" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#shadow)" />
 <text x="510" y="530" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#1e293b">Post Service :3001</text>
-<line x1="510" y1="420" x2="510" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+<line x1="720" y1="340" x2="510" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="420" y="880" width="180" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)" />
 <text x="510" y="910" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1e293b">PostgreSQL (Prisma)</text>
 <line x1="510" y1="580" x2="510" y2="880" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="740" y="480" width="220" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#shadow)" />
 <text x="850" y="530" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#1e293b">Comment Service :3002</text>
-<line x1="850" y1="420" x2="850" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+<line x1="830" y1="340" x2="850" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="760" y="880" width="180" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)" />
 <text x="850" y="910" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1e293b">MongoDB</text>
 <line x1="850" y1="580" x2="850" y2="880" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="1080" y="480" width="220" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#shadow)" />
 <text x="1190" y="530" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#1e293b">Like Service :3003</text>
-<line x1="1190" y1="420" x2="1190" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+<line x1="940" y1="340" x2="1190" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="1100" y="880" width="180" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)" />
 <text x="1190" y="910" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1e293b">MongoDB</text>
 <line x1="1190" y1="580" x2="1190" y2="880" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="1420" y="480" width="220" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#shadow)" />
 <text x="1530" y="530" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#1e293b">File Service :3004</text>
-<line x1="1530" y1="420" x2="1530" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+<line x1="1050" y1="340" x2="1530" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="1440" y="880" width="180" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)" />
 <text x="1530" y="910" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1e293b">MongoDB + File Storage</text>
 <line x1="1530" y1="580" x2="1530" y2="880" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="1760" y="480" width="220" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#shadow)" />
 <text x="1870" y="530" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#1e293b">Notify Service :3005</text>
-<line x1="1870" y1="420" x2="1870" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+<line x1="1150" y1="340" x2="1870" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
 <rect x="1780" y="880" width="180" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)" />
 <text x="1870" y="910" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1e293b">MongoDB</text>
 <line x1="1870" y1="580" x2="1870" y2="880" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+<text x="900" y="408" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1e293b">REST</text>
 <rect x="830" y="720" width="220" height="80" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)" />
 <text x="940" y="760" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#1e293b">RabbitMQ</text>
 <rect x="1400" y="720" width="200" height="80" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2" filter="url(#shadow)" />
