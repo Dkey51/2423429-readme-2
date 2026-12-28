@@ -1,5 +1,9 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Req,
+  UploadedFile, UseGuards, UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { MongoIdValidationPipe } from '@project/shared/core';
 
 import { AuthService } from './auth.service';
@@ -20,9 +24,26 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @ApiResponse({ type: UserRdo, status: HttpStatus.CREATED, description: 'The new user has been successfully created.' })
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        email: { type: 'string', example: 'user@user.ru' },
+        firstname: { type: 'string', example: 'Keks' },
+        lastname: { type: 'string', example: 'Ivanov' },
+        password: { type: 'string', example: '123456' },
+        avatar: { type: 'string', format: 'binary', nullable: true },
+      },
+    },
+  })
+  @UseInterceptors(FileInterceptor('avatar'))
   @Post('register')
-  public async register(@Body() dto: CreateUserDto) {
-    return this.authService.register(dto);
+  public async register(
+    @Body() dto: CreateUserDto,
+    @UploadedFile() avatar?: Express.Multer.File,
+  ) {
+    return this.authService.register(dto, avatar);
   }
 
   @ApiResponse({ type: LoggedUserRdo, status: HttpStatus.OK, description: 'User has been successfully logged.' })

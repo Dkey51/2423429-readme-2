@@ -3,6 +3,9 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 
 import { Token, TokenPayload } from '@project/shared/app/types';
+import { randomUUID } from 'node:crypto';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { BlogUserRepository } from '../blog-user/blog-user.repository';
 import { CreateUserDto } from './dto/create-user.dto';
 import { AUTH_CURRENT_PASSWORD_WRONG, AUTH_USER_EXISTS, AUTH_USER_NOT_FOUND, AUTH_USER_PASSWORD_WRONG } from './authentication.constant';
@@ -18,14 +21,14 @@ export class AuthenticationService {
     private readonly configService: ConfigService,
   ) {}
 
-  public async register(dto: CreateUserDto) {
+  public async register(dto: CreateUserDto, avatarPath?: string) {
     const { email, firstname, lastname, password } = dto;
 
     const blogUser = {
       email,
       firstname,
       lastname,
-      avatar: '',
+      avatar: avatarPath ?? '',
       createdAt: new Date(),
       passwordHash: ''
     };
@@ -37,6 +40,17 @@ export class AuthenticationService {
 
     const userEntity = await new BlogUserEntity(blogUser).setPassword(password);
     return this.blogUserRepository.save(userEntity);
+  }
+
+  public async saveAvatar(file: Express.Multer.File): Promise<string> {
+    const extension = file.mimetype === 'image/png' ? 'png' : 'jpg';
+    const filename = `${randomUUID()}.${extension}`;
+    const uploadsDir = resolve(process.cwd(), 'apps/user/uploads');
+
+    await mkdir(uploadsDir, { recursive: true });
+    await writeFile(resolve(uploadsDir, filename), file.buffer);
+
+    return `/static/${filename}`;
   }
 
   public async verifyUser(dto: LoginUserDto) {
