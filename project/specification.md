@@ -86,7 +86,9 @@ PORT=3001
 
 ## Авторизация (сервис user)
 
-- `POST /api/auth/register` — регистрация пользователя;
+- `POST /api/auth/register` — регистрация пользователя (`multipart/form-data`,
+  опциональное поле `avatar`: jpg/png, не более 500 КБ; файл сохраняется
+  в `apps/user/uploads` и раздаётся по адресу `http://localhost:3000/static/<имя>`);
 - `POST /api/auth/login` — проверка логина и пароля, выдача пары токенов
   (`accessToken`, `refreshToken`);
 - `GET /api/auth/:id` — детальная информация о пользователе, доступна только
